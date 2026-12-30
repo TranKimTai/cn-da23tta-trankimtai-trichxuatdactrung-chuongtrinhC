@@ -1,0 +1,7 @@
+{
+  "for_count": "for_statement",
+  "while_count": "while_statement",
+  "do_while_count": "do_statement",
+  "break_count": "break_statement",
+  "continue_count": "continue_statement"
+}

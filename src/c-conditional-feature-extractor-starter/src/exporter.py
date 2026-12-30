@@ -16,10 +16,9 @@ def export_results(features_list, conditions_list, output_dir="output"):
         df.to_csv(csv_path, index=False)
         print(f"Đã xuất {len(features_list)} bản ghi ra {csv_path}")
 
-    # 2. Xuất conditions.jsonl
-    if conditions_list:
-        jsonl_path = out_dir / "conditions.jsonl"
-        with open(jsonl_path, "w", encoding="utf-8") as f:
-            for condition in conditions_list:
-                f.write(json.dumps(condition, ensure_ascii=False) + "\n")
-        print(f"Đã xuất {len(conditions_list)} biểu thức điều kiện ra {jsonl_path}")
+    # 2. Xuất conditions.jsonl (luôn ghi đè để tránh sót dữ liệu cũ khi danh sách rỗng)
+    jsonl_path = out_dir / "conditions.jsonl"
+    with open(jsonl_path, "w", encoding="utf-8") as f:
+        for condition in conditions_list:
+            f.write(json.dumps(condition, ensure_ascii=False) + "\n")
+    print(f"Đã xuất {len(conditions_list)} biểu thức điều kiện ra {jsonl_path}")

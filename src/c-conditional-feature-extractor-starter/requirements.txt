@@ -10,3 +10,4 @@ streamlit>=1.40,<2.0
 
 # Testing
 pytest>=8.0,<10.0
+

@@ -1,0 +1,8 @@
+{
+  "if_count": "if_statement",
+  "switch_count": "switch_statement",
+  "for_count": "for_statement",
+  "while_count": "while_statement",
+  "function_def_count": "function_definition",
+  "call_expr_count": "call_expression"
+}

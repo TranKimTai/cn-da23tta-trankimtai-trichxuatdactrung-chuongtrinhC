@@ -1,0 +1,28 @@
+{
+  "case_id": "T24",
+  "description": "Nhiều hằng số ngưỡng biên âm và dương",
+  "expected": {
+    "if_count": 2,
+    "if_else_count": 0,
+    "else_if_count": 1,
+    "switch_count": 0,
+    "case_count": 0,
+    "default_count": 0,
+    "ternary_count": 0,
+    "max_nesting_depth": 1,
+    "lt_count": 1,
+    "le_count": 0,
+    "gt_count": 1,
+    "ge_count": 0,
+    "eq_count": 1,
+    "ne_count": 0,
+    "and_count": 0,
+    "or_count": 1,
+    "not_count": 0,
+    "condition_count": 2,
+    "simple_condition_count": 1,
+    "compound_condition_count": 1,
+    "constant_count": 3,
+    "unique_constant_count": 3
+  }
+}

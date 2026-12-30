@@ -1,0 +1,7 @@
+{
+  "function_def_count": "function_definition",
+  "param_count": "parameter_declaration",
+  "call_expr_count": "call_expression",
+  "return_count": "return_statement",
+  "struct_spec_count": "struct_specifier"
+}

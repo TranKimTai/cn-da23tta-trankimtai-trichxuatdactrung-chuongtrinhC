@@ -1,0 +1,29 @@
+{
+  "case_id": "T06",
+  "description": "Chuỗi else-if 4 mắt xích kiểm tra ngưỡng nhiệt độ",
+  "expected": {
+    "if_count": 4,
+    "if_else_count": 1,
+    "else_if_count": 3,
+    "switch_count": 0,
+    "case_count": 0,
+    "default_count": 0,
+    "ternary_count": 0,
+    "max_nesting_depth": 1,
+    "lt_count": 0,
+    "le_count": 0,
+    "gt_count": 4,
+    "ge_count": 0,
+    "eq_count": 0,
+    "ne_count": 0,
+    "and_count": 0,
+    "or_count": 0,
+    "not_count": 0,
+    "condition_count": 4,
+    "simple_condition_count": 4,
+    "compound_condition_count": 0,
+    "constant_count": 4,
+    "unique_constant_count": 4
+  }
+}
+
