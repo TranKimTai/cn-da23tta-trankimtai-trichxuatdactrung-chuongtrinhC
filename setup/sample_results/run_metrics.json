@@ -1,0 +1,8 @@
+{
+  "total": 1200,
+  "success": 1200,
+  "failed": 0,
+  "syntax_errors": 35,
+  "elapsed_sec": 0.8050593000002664,
+  "conditions_count": 3528
+}

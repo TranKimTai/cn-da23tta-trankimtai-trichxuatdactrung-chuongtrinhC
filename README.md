@@ -42,7 +42,11 @@ Công cụ phân tích tĩnh mã nguồn ngôn ngữ C dựa trên **Cây cú ph
 cn-da23tta-trankimtai-trichxuatdactrung-chuongtrinhC/
 ├── README.md                                    # Tài liệu hướng dẫn chính tại thư mục gốc
 ├── progress-report/                             # Báo cáo tiến độ hằng tuần (Tuần 1 – Tuần 4)
-├── setup/                                       # Tệp hỗ trợ thiết lập môi trường
+├── setup/                                       # Tệp cài đặt, hướng dẫn triển khai và dữ liệu thử mẫu
+│   ├── SETUP_GUIDE.md                           # Hướng dẫn cài đặt chi tiết kèm sơ đồ triển khai
+│   ├── requirements.txt                         # Danh sách thư viện Python phụ thuộc
+│   ├── install_and_run.bat                      # Script cài đặt và chạy nhanh trên Windows
+│   └── sample_results/                          # Kết quả mẫu đối chiếu (features.csv, conditions.jsonl, T06)
 ├── thesis/                                      # Tài liệu đồ án (báo cáo, tóm tắt, tài liệu tham khảo)
 │   ├── abs/
 │   ├── doc/
