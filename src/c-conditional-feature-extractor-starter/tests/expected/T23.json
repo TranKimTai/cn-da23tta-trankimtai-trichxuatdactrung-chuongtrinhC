@@ -1,0 +1,28 @@
+{
+  "case_id": "T23",
+  "description": "Kết hợp 3 điều kiện đơn và 2 điều kiện ghép",
+  "expected": {
+    "if_count": 5,
+    "if_else_count": 0,
+    "else_if_count": 0,
+    "switch_count": 0,
+    "case_count": 0,
+    "default_count": 0,
+    "ternary_count": 0,
+    "max_nesting_depth": 1,
+    "lt_count": 0,
+    "le_count": 0,
+    "gt_count": 4,
+    "ge_count": 0,
+    "eq_count": 2,
+    "ne_count": 1,
+    "and_count": 1,
+    "or_count": 1,
+    "not_count": 0,
+    "condition_count": 5,
+    "simple_condition_count": 3,
+    "compound_condition_count": 2,
+    "constant_count": 6,
+    "unique_constant_count": 3
+  }
+}

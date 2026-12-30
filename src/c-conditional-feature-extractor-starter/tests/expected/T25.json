@@ -1,0 +1,28 @@
+{
+  "case_id": "T25",
+  "description": "Cấu trúc switch-case có 3 case và 1 default",
+  "expected": {
+    "if_count": 0,
+    "if_else_count": 0,
+    "else_if_count": 0,
+    "switch_count": 1,
+    "case_count": 3,
+    "default_count": 1,
+    "ternary_count": 0,
+    "max_nesting_depth": 1,
+    "lt_count": 0,
+    "le_count": 0,
+    "gt_count": 0,
+    "ge_count": 0,
+    "eq_count": 0,
+    "ne_count": 0,
+    "and_count": 0,
+    "or_count": 0,
+    "not_count": 0,
+    "condition_count": 0,
+    "simple_condition_count": 0,
+    "compound_condition_count": 0,
+    "constant_count": 0,
+    "unique_constant_count": 0
+  }
+}

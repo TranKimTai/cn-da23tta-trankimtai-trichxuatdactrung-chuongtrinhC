@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<!-- saved from url=(0099)https://tree-sitter.github.io/tree-sitter/using-parsers/2-basic-parsing.html?utm_source=chatgpt.com -->
+<html lang="en" class="sidebar-visible js light" dir="ltr"><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/content/location/location.js" id="eppiocemhmnlbhjplcgkofciiegomcon"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/extend-native-history-api.js"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/requests.js"></script><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <!-- Book generated using mdBook -->
+        
+        <title>Basic Parsing - Tree-sitter</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="rgb(255, 255, 255)">
+
+        <link rel="shortcut icon" href="https://tree-sitter.github.io/tree-sitter/favicon-d87102d5.png">
+        <link rel="stylesheet" href="./Basic Parsing - Tree-sitter_files/variables-8adf115d.css">
+        <link rel="stylesheet" href="./Basic Parsing - Tree-sitter_files/general-e96d0476.css">
+        <link rel="stylesheet" href="./Basic Parsing - Tree-sitter_files/chrome-d279d366.css">
+        <link rel="stylesheet" href="./Basic Parsing - Tree-sitter_files/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="./Basic Parsing - Tree-sitter_files/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="./Basic Parsing - Tree-sitter_files/highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="./Basic Parsing - Tree-sitter_files/tomorrow-night-4c0ae647.css" disabled="">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="./Basic Parsing - Tree-sitter_files/ayu-highlight-3fdfc3ac.css" disabled="">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="./Basic Parsing - Tree-sitter_files/playground-72ff3079.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex-d3cdd620.js";
+        </script><script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="77f0ae99-ddba-45a2-8325-92aae0fc70ca" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/200.js"></script><script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="77f0ae99-ddba-45a2-8325-92aae0fc70ca" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/101.js"></script>
+        <!-- Start loading toc.js asap -->
+        <script src="./Basic Parsing - Tree-sitter_files/toc-f960aa8e.js.download"></script>
+    </head>
+    <body __processed_e3ff1ead-311a-41a0-ba15-5415a04ec37c__="true" bis_register="W3sibWFzdGVyIjp0cnVlLCJleHRlbnNpb25JZCI6ImVwcGlvY2VtaG1ubGJoanBsY2drb2ZjaWllZ29tY29uIiwiYWRibG9ja2VyU3RhdHVzIjp7IkRJU1BMQVkiOiJlbmFibGVkIiwiRkFDRUJPT0siOiJlbmFibGVkIiwiVFdJVFRFUiI6ImVuYWJsZWQiLCJSRURESVQiOiJlbmFibGVkIiwiUElOVEVSRVNUIjoiZW5hYmxlZCIsIklOU1RBR1JBTSI6ImVuYWJsZWQiLCJUSUtUT0siOiJlbmFibGVkIiwiTElOS0VESU4iOiJlbmFibGVkIiwiQ09ORklHIjoiZGlzYWJsZWQifSwidmVyc2lvbiI6IjIuMy4wIiwic2NvcmUiOjIwMzAwMH1d">
+    <div id="mdbook-help-container" bis_skin_checked="1">
+        <div id="mdbook-help-popup" bis_skin_checked="1">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div bis_skin_checked="1">
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container" bis_skin_checked="1">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents" aria-hidden="false">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"><ol class="chapter"><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/index.html" tabindex="0">Introduction</a></span></li><li class="chapter-item expanded "></li><li class="part-title">User Guide</li><li class="chapter-item expanded"><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/index.html" tabindex="0"><strong aria-hidden="true">1.</strong> Using Parsers</a></span><ol class="section"><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/1-getting-started.html" tabindex="0"><strong aria-hidden="true">1.1.</strong> Getting Started</a></span></li><li class="chapter-item expanded"><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/2-basic-parsing.html" class="active" tabindex="0"><strong aria-hidden="true">1.2.</strong> Basic Parsing</a></span><div class="on-this-page" bis_skin_checked="1"><ol class="section"><li class="header-item expanded"><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/2-basic-parsing.html?utm_source=chatgpt.com#providing-the-code" class="header-in-summary current-header">Providing the Code</a></span></li><li class="header-item expanded"><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/2-basic-parsing.html?utm_source=chatgpt.com#syntax-nodes" class="header-in-summary">Syntax Nodes</a></span></li><li class="header-item expanded"><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/2-basic-parsing.html?utm_source=chatgpt.com#retrieving-nodes" class="header-in-summary">Retrieving Nodes</a></span></li><li class="header-item expanded"><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/2-basic-parsing.html?utm_source=chatgpt.com#named-vs-anonymous-nodes" class="header-in-summary">Named vs Anonymous Nodes</a></span></li><li class="header-item expanded"><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/2-basic-parsing.html?utm_source=chatgpt.com#node-field-names" class="header-in-summary">Node Field Names</a></span></li></ol></div></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/3-advanced-parsing.html" tabindex="0"><strong aria-hidden="true">1.3.</strong> Advanced Parsing</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/4-walking-trees.html" tabindex="0"><strong aria-hidden="true">1.4.</strong> Walking Trees</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/queries/index.html" tabindex="0"><strong aria-hidden="true">1.5.</strong> Queries</a></span><ol class="section"><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/queries/1-syntax.html" tabindex="0"><strong aria-hidden="true">1.5.1.</strong> Basic Syntax</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/queries/2-operators.html" tabindex="0"><strong aria-hidden="true">1.5.2.</strong> Operators</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/queries/3-predicates-and-directives.html" tabindex="0"><strong aria-hidden="true">1.5.3.</strong> Predicates and Directives</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/queries/4-api.html" tabindex="0"><strong aria-hidden="true">1.5.4.</strong> API</a></span></li></ol></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/6-static-node-types.html" tabindex="0"><strong aria-hidden="true">1.6.</strong> Static Node Types</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/using-parsers/7-abi-versions.html" tabindex="0"><strong aria-hidden="true">1.7.</strong> ABI versions</a></span></li></ol></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/creating-parsers/index.html" tabindex="0"><strong aria-hidden="true">2.</strong> Creating Parsers</a></span><ol class="section"><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/creating-parsers/1-getting-started.html" tabindex="0"><strong aria-hidden="true">2.1.</strong> Getting Started</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/creating-parsers/2-the-grammar-dsl.html" tabindex="0"><strong aria-hidden="true">2.2.</strong> The Grammar DSL</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/creating-parsers/3-writing-the-grammar.html" tabindex="0"><strong aria-hidden="true">2.3.</strong> Writing the Grammar</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/creating-parsers/4-external-scanners.html" tabindex="0"><strong aria-hidden="true">2.4.</strong> External Scanners</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/creating-parsers/5-writing-tests.html" tabindex="0"><strong aria-hidden="true">2.5.</strong> Writing Tests</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/creating-parsers/6-publishing.html" tabindex="0"><strong aria-hidden="true">2.6.</strong> Publishing Parsers</a></span></li></ol></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/3-syntax-highlighting.html" tabindex="0"><strong aria-hidden="true">3.</strong> Syntax Highlighting</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/4-code-navigation.html" tabindex="0"><strong aria-hidden="true">4.</strong> Code Navigation</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/5-implementation.html" tabindex="0"><strong aria-hidden="true">5.</strong> Implementation</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/6-contributing.html" tabindex="0"><strong aria-hidden="true">6.</strong> Contributing</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/7-playground.html" tabindex="0"><strong aria-hidden="true">7.</strong> Playground</a></span></li><li class="chapter-item expanded "></li><li class="part-title">Reference Guide</li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/cli/index.html" tabindex="0"><strong aria-hidden="true">8.</strong> Command Line Interface</a></span><ol class="section"><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/cli/init-config.html" tabindex="0"><strong aria-hidden="true">8.1.</strong> Init Config</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/cli/init.html" tabindex="0"><strong aria-hidden="true">8.2.</strong> Init</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/cli/generate.html" tabindex="0"><strong aria-hidden="true">8.3.</strong> Generate</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/cli/build.html" tabindex="0"><strong aria-hidden="true">8.4.</strong> Build</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/cli/parse.html" tabindex="0"><strong aria-hidden="true">8.5.</strong> Parse</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/cli/test.html" tabindex="0"><strong aria-hidden="true">8.6.</strong> Test</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/cli/version.html" tabindex="0"><strong aria-hidden="true">8.7.</strong> Version</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/cli/fuzz.html" tabindex="0"><strong aria-hidden="true">8.8.</strong> Fuzz</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/cli/query.html" tabindex="0"><strong aria-hidden="true">8.9.</strong> Query</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/cli/highlight.html" tabindex="0"><strong aria-hidden="true">8.10.</strong> Highlight</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/cli/tags.html" tabindex="0"><strong aria-hidden="true">8.11.</strong> Tags</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/cli/playground.html" tabindex="0"><strong aria-hidden="true">8.12.</strong> Playground</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/cli/dump-languages.html" tabindex="0"><strong aria-hidden="true">8.13.</strong> Dump Languages</a></span></li><li class="chapter-item expanded "><span class="chapter-link-wrapper"><a href="https://tree-sitter.github.io/tree-sitter/cli/complete.html" tabindex="0"><strong aria-hidden="true">8.14.</strong> Complete</a></span></li></ol></li></ol></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle" bis_skin_checked="1">
+                <div class="sidebar-resize-indicator" bis_skin_checked="1"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper" bis_skin_checked="1">
+
+            <div class="page" bis_skin_checked="1">
+                <div id="mdbook-menu-bar-hover-placeholder" bis_skin_checked="1"></div>
+                <div id="mdbook-menu-bar" class="menu-bar" bis_skin_checked="1" style="top: 0px;">
+                    <div class="left-buttons" bis_skin_checked="1">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar" aria-expanded="true">
+                            <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"></path></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"></path></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme theme-selected" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"></path></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Tree-sitter</h1>
+
+                    <div class="right-buttons" bis_skin_checked="1">
+                        <a href="https://tree-sitter.github.io/tree-sitter/print.html" title="Print this book" aria-label="Print this book">
+                            <span class="fa-svg" id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"></path></svg></span>
+                        </a>
+                        <a href="https://github.com/tree-sitter/tree-sitter" title="Git repository" aria-label="Git repository">
+                            <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path></svg></span>
+                        </a>
+                        <a href="https://github.com/tree-sitter/tree-sitter/edit/master/docs/src/using-parsers/2-basic-parsing.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <span class="fa-svg" id="git-edit-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M421.7 220.3l-11.3 11.3-22.6 22.6-205 205c-6.6 6.6-14.8 11.5-23.8 14.1L30.8 511c-8.4 2.5-17.5 .2-23.7-6.1S-1.5 489.7 1 481.2L38.7 353.1c2.6-9 7.5-17.2 14.1-23.8l205-205 22.6-22.6 11.3-11.3 33.9 33.9 62.1 62.1 33.9 33.9zM96 353.9l-9.3 9.3c-.9 .9-1.6 2.1-2 3.4l-25.3 86 86-25.3c1.3-.4 2.5-1.1 3.4-2l9.3-9.3H112c-8.8 0-16-7.2-16-16V353.9zM453.3 19.3l39.4 39.4c25 25 25 65.5 0 90.5l-14.5 14.5-22.6 22.6-11.3 11.3-33.9-33.9-62.1-62.1L314.3 67.7l11.3-11.3 22.6-22.6 14.5-14.5c25-25 65.5-25 90.5 0z"></path></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden" bis_skin_checked="1">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper" bis_skin_checked="1">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper" bis_skin_checked="1">
+                                <span class="fa-svg" id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"></path></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden" bis_skin_checked="1">
+                        <div id="mdbook-searchresults-header" class="searchresults-header" bis_skin_checked="1"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content" bis_skin_checked="1">
+                    <main>
+                        <h1 id="basic-parsing"><a class="header" href="https://tree-sitter.github.io/tree-sitter/using-parsers/2-basic-parsing.html?utm_source=chatgpt.com#basic-parsing">Basic Parsing</a></h1>
+<h2 id="providing-the-code"><a class="header" href="https://tree-sitter.github.io/tree-sitter/using-parsers/2-basic-parsing.html?utm_source=chatgpt.com#providing-the-code">Providing the Code</a></h2>
+<p>In the example on the previous page, we parsed source code stored in a simple string using the <code class="hljs">ts_parser_parse_string</code>
+function:</p>
+<pre><div class="buttons" bis_skin_checked="1"><button class="clip-button" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="tooltiptext"></i></button></div><code class="language-c hljs"><span class="hljs-function">TSTree *<span class="hljs-title">ts_parser_parse_string</span><span class="hljs-params">(
+  TSParser *self,
+  <span class="hljs-keyword">const</span> TSTree *old_tree,
+  <span class="hljs-keyword">const</span> <span class="hljs-keyword">char</span> *<span class="hljs-built_in">string</span>,
+  <span class="hljs-keyword">uint32_t</span> length
+)</span></span>;
+</code></pre>
+<p>You may want to parse source code that’s stored in a custom data structure, like a <a href="https://en.wikipedia.org/wiki/Piece_table">piece table</a> or a <a href="https://en.wikipedia.org/wiki/Rope_(data_structure)">rope</a>.
+In this case, you can use the more general <code class="hljs">ts_parser_parse</code> function:</p>
+<pre><div class="buttons" bis_skin_checked="1"><button class="clip-button" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="tooltiptext"></i></button></div><code class="language-c hljs"><span class="hljs-function">TSTree *<span class="hljs-title">ts_parser_parse</span><span class="hljs-params">(
+  TSParser *self,
+  <span class="hljs-keyword">const</span> TSTree *old_tree,
+  TSInput input
+)</span></span>;
+</code></pre>
+<p>The <code class="hljs">TSInput</code> structure lets you provide your own function for reading a chunk of text at a given byte offset and row/column
+position. The function can return text encoded in either UTF-8 or UTF-16. This interface allows you to efficiently parse
+text that is stored in your own data structure.</p>
+<pre><div class="buttons" bis_skin_checked="1"><button class="clip-button" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="tooltiptext"></i></button></div><code class="language-c hljs"><span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> {</span>
+  <span class="hljs-keyword">void</span> *payload;
+  <span class="hljs-keyword">const</span> <span class="hljs-keyword">char</span> *(*read)(
+    <span class="hljs-keyword">void</span> *payload,
+    <span class="hljs-keyword">uint32_t</span> byte_offset,
+    TSPoint position,
+    <span class="hljs-keyword">uint32_t</span> *bytes_read
+  );
+  TSInputEncoding encoding;
+  TSDecodeFunction decode;
+} TSInput;
+</code></pre>
+<p>If you want to decode text that is not encoded in UTF-8 or UTF-16, you can set the <code class="hljs">decode</code> field of the input to your function
+that will decode text. The signature of the <code class="hljs">TSDecodeFunction</code> is as follows:</p>
+<pre><div class="buttons" bis_skin_checked="1"><button class="clip-button" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="tooltiptext"></i></button></div><code class="language-c hljs"><span class="hljs-function"><span class="hljs-keyword">typedef</span> <span class="hljs-title">uint32_t</span> <span class="hljs-params">(*TSDecodeFunction)</span><span class="hljs-params">(
+  <span class="hljs-keyword">const</span> <span class="hljs-keyword">uint8_t</span> *<span class="hljs-built_in">string</span>,
+  <span class="hljs-keyword">uint32_t</span> length,
+  <span class="hljs-keyword">int32_t</span> *code_point
+)</span></span>;
+</code></pre>
+<blockquote class="blockquote-tag blockquote-tag-warning">
+<p class="blockquote-tag-title"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Warning</p>
+<p>The <code class="hljs">TSInputEncoding</code> must be set to <code class="hljs">TSInputEncodingCustom</code> for the <code class="hljs">decode</code> function to be called.</p>
+</blockquote>
+<p>The <code class="hljs">string</code> argument is a pointer to the text to decode, which comes from the <code class="hljs">read</code> function, and the <code class="hljs">length</code> argument
+is the length of the <code class="hljs">string</code>. The <code class="hljs">code_point</code> argument is a pointer to an integer that represents the decoded code point,
+and should be written to in your <code class="hljs">decode</code> callback. The function should return the number of bytes decoded.</p>
+<h2 id="syntax-nodes"><a class="header" href="https://tree-sitter.github.io/tree-sitter/using-parsers/2-basic-parsing.html?utm_source=chatgpt.com#syntax-nodes">Syntax Nodes</a></h2>
+<p>Tree-sitter provides a <a href="https://en.wikipedia.org/wiki/Document_Object_Model">DOM</a>-style interface for inspecting syntax trees.
+A syntax node’s <em>type</em> is a string that indicates which grammar rule the node represents.</p>
+<pre><div class="buttons" bis_skin_checked="1"><button class="clip-button" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="tooltiptext"></i></button></div><code class="language-c hljs"><span class="hljs-function"><span class="hljs-keyword">const</span> <span class="hljs-keyword">char</span> *<span class="hljs-title">ts_node_type</span><span class="hljs-params">(TSNode)</span></span>;
+</code></pre>
+<p>Syntax nodes store their position in the source code both in raw bytes and row/column
+coordinates. In a point, rows and columns are zero-based. The <code class="hljs">row</code> field represents
+the number of newlines before a given position, while <code class="hljs">column</code> represents the number
+of bytes between the position and beginning of the line.</p>
+<pre><div class="buttons" bis_skin_checked="1"><button class="clip-button" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="tooltiptext"></i></button></div><code class="language-c hljs"><span class="hljs-function"><span class="hljs-keyword">uint32_t</span> <span class="hljs-title">ts_node_start_byte</span><span class="hljs-params">(TSNode)</span></span>;
+<span class="hljs-function"><span class="hljs-keyword">uint32_t</span> <span class="hljs-title">ts_node_end_byte</span><span class="hljs-params">(TSNode)</span></span>;
+<span class="hljs-keyword">typedef</span> <span class="hljs-class"><span class="hljs-keyword">struct</span> {</span>
+  <span class="hljs-keyword">uint32_t</span> row;
+  <span class="hljs-keyword">uint32_t</span> column;
+} TSPoint;
+<span class="hljs-function">TSPoint <span class="hljs-title">ts_node_start_point</span><span class="hljs-params">(TSNode)</span></span>;
+<span class="hljs-function">TSPoint <span class="hljs-title">ts_node_end_point</span><span class="hljs-params">(TSNode)</span></span>;
+</code></pre>
+<blockquote class="blockquote-tag blockquote-tag-note">
+<p class="blockquote-tag-title"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p>A <em>newline</em> is considered to be a single line feed (<code class="hljs">\n</code>) character.</p>
+</blockquote>
+<h2 id="retrieving-nodes"><a class="header" href="https://tree-sitter.github.io/tree-sitter/using-parsers/2-basic-parsing.html?utm_source=chatgpt.com#retrieving-nodes">Retrieving Nodes</a></h2>
+<p>Every tree has a <em>root node</em>:</p>
+<pre><div class="buttons" bis_skin_checked="1"><button class="clip-button" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="tooltiptext"></i></button></div><code class="language-c hljs"><span class="hljs-function">TSNode <span class="hljs-title">ts_tree_root_node</span><span class="hljs-params">(<span class="hljs-keyword">const</span> TSTree *)</span></span>;
+</code></pre>
+<p>Once you have a node, you can access the node’s children:</p>
+<pre><div class="buttons" bis_skin_checked="1"><button class="clip-button" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="tooltiptext"></i></button></div><code class="language-c hljs"><span class="hljs-function"><span class="hljs-keyword">uint32_t</span> <span class="hljs-title">ts_node_child_count</span><span class="hljs-params">(TSNode)</span></span>;
+<span class="hljs-function">TSNode <span class="hljs-title">ts_node_child</span><span class="hljs-params">(TSNode, <span class="hljs-keyword">uint32_t</span>)</span></span>;
+</code></pre>
+<p>You can also access its siblings and parent:</p>
+<pre><div class="buttons" bis_skin_checked="1"><button class="clip-button" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="tooltiptext"></i></button></div><code class="language-c hljs"><span class="hljs-function">TSNode <span class="hljs-title">ts_node_next_sibling</span><span class="hljs-params">(TSNode)</span></span>;
+<span class="hljs-function">TSNode <span class="hljs-title">ts_node_prev_sibling</span><span class="hljs-params">(TSNode)</span></span>;
+<span class="hljs-function">TSNode <span class="hljs-title">ts_node_parent</span><span class="hljs-params">(TSNode)</span></span>;
+</code></pre>
+<p>These methods may all return a <em>null node</em> to indicate, for example, that a node does not <em>have</em> a next sibling.
+You can check if a node is null:</p>
+<pre><div class="buttons" bis_skin_checked="1"><button class="clip-button" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="tooltiptext"></i></button></div><code class="language-c hljs"><span class="hljs-function"><span class="hljs-keyword">bool</span> <span class="hljs-title">ts_node_is_null</span><span class="hljs-params">(TSNode)</span></span>;
+</code></pre>
+<h2 id="named-vs-anonymous-nodes"><a class="header" href="https://tree-sitter.github.io/tree-sitter/using-parsers/2-basic-parsing.html?utm_source=chatgpt.com#named-vs-anonymous-nodes">Named vs Anonymous Nodes</a></h2>
+<p>Tree-sitter produces <a href="https://en.wikipedia.org/wiki/Parse_tree"><em>concrete</em> syntax trees</a> — trees that contain nodes for
+every individual token in the source code, including things like commas and parentheses. This is important for use-cases
+that deal with individual tokens, like <a href="https://en.wikipedia.org/wiki/Syntax_highlighting">syntax highlighting</a>. But some
+types of code analysis are easier to perform using an <a href="https://en.wikipedia.org/wiki/Abstract_syntax_tree"><em>abstract</em> syntax tree</a> — a tree in which the less important
+details have been removed. Tree-sitter’s trees support these use cases by making a distinction between
+<em>named</em> and <em>anonymous</em> nodes.</p>
+<p>Consider a grammar rule like this:</p>
+<pre><div class="buttons" bis_skin_checked="1"><button class="clip-button" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="tooltiptext"></i></button></div><code class="language-js hljs javascript">if_statement: $ =&gt; seq(<span class="hljs-string">"if"</span>, <span class="hljs-string">"("</span>, $._expression, <span class="hljs-string">")"</span>, $._statement);
+</code></pre>
+<p>A syntax node representing an <code class="hljs">if_statement</code> in this language would have 5 children: the condition expression, the body
+statement, as well as the <code class="hljs">if</code>, <code class="hljs">(</code>, and <code class="hljs">)</code> tokens. The expression and the statement would be marked as <em>named</em> nodes,
+because they have been given explicit names in the grammar. But the <code class="hljs">if</code>, <code class="hljs">(</code>, and <code class="hljs">)</code> nodes would <em>not</em> be named nodes,
+because they are represented in the grammar as simple strings.</p>
+<p>You can check whether any given node is named:</p>
+<pre><div class="buttons" bis_skin_checked="1"><button class="clip-button" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="tooltiptext"></i></button></div><code class="language-c hljs"><span class="hljs-function"><span class="hljs-keyword">bool</span> <span class="hljs-title">ts_node_is_named</span><span class="hljs-params">(TSNode)</span></span>;
+</code></pre>
+<p>When traversing the tree, you can also choose to skip over anonymous nodes by using the <code class="hljs">_named_</code> variants of all of the
+methods described above:</p>
+<pre><div class="buttons" bis_skin_checked="1"><button class="clip-button" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="tooltiptext"></i></button></div><code class="language-c hljs"><span class="hljs-function">TSNode <span class="hljs-title">ts_node_named_child</span><span class="hljs-params">(TSNode, <span class="hljs-keyword">uint32_t</span>)</span></span>;
+<span class="hljs-function"><span class="hljs-keyword">uint32_t</span> <span class="hljs-title">ts_node_named_child_count</span><span class="hljs-params">(TSNode)</span></span>;
+<span class="hljs-function">TSNode <span class="hljs-title">ts_node_next_named_sibling</span><span class="hljs-params">(TSNode)</span></span>;
+<span class="hljs-function">TSNode <span class="hljs-title">ts_node_prev_named_sibling</span><span class="hljs-params">(TSNode)</span></span>;
+</code></pre>
+<p>If you use this group of methods, the syntax tree functions much like an abstract syntax tree.</p>
+<h2 id="node-field-names"><a class="header" href="https://tree-sitter.github.io/tree-sitter/using-parsers/2-basic-parsing.html?utm_source=chatgpt.com#node-field-names">Node Field Names</a></h2>
+<p>To make syntax nodes easier to analyze, many grammars assign unique <em>field names</em> to particular child nodes.
+In the <a href="https://tree-sitter.github.io/tree-sitter/creating-parsers/3-writing-the-grammar.html#using-fields">creating parsers</a> section, it’s explained how to do this in your own grammars. If a syntax node has
+fields, you can access its children using their field name:</p>
+<pre><div class="buttons" bis_skin_checked="1"><button class="clip-button" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="tooltiptext"></i></button></div><code class="language-c hljs"><span class="hljs-function">TSNode <span class="hljs-title">ts_node_child_by_field_name</span><span class="hljs-params">(
+  TSNode self,
+  <span class="hljs-keyword">const</span> <span class="hljs-keyword">char</span> *field_name,
+  <span class="hljs-keyword">uint32_t</span> field_name_length
+)</span></span>;
+</code></pre>
+<p>Fields also have numeric ids that you can use, if you want to avoid repeated string comparisons. You can convert between
+strings and ids using the <code class="hljs">TSLanguage</code>:</p>
+<pre><div class="buttons" bis_skin_checked="1"><button class="clip-button" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="tooltiptext"></i></button></div><code class="language-c hljs"><span class="hljs-function"><span class="hljs-keyword">uint32_t</span> <span class="hljs-title">ts_language_field_count</span><span class="hljs-params">(<span class="hljs-keyword">const</span> TSLanguage *)</span></span>;
+<span class="hljs-function"><span class="hljs-keyword">const</span> <span class="hljs-keyword">char</span> *<span class="hljs-title">ts_language_field_name_for_id</span><span class="hljs-params">(<span class="hljs-keyword">const</span> TSLanguage *, TSFieldId)</span></span>;
+<span class="hljs-function">TSFieldId <span class="hljs-title">ts_language_field_id_for_name</span><span class="hljs-params">(<span class="hljs-keyword">const</span> TSLanguage *, <span class="hljs-keyword">const</span> <span class="hljs-keyword">char</span> *, <span class="hljs-keyword">uint32_t</span>)</span></span>;
+</code></pre>
+<p>The field ids can be used in place of the name:</p>
+<pre><div class="buttons" bis_skin_checked="1"><button class="clip-button" title="Copy to clipboard" aria-label="Copy to clipboard"><i class="tooltiptext"></i></button></div><code class="language-c hljs"><span class="hljs-function">TSNode <span class="hljs-title">ts_node_child_by_field_id</span><span class="hljs-params">(TSNode, TSFieldId)</span></span>;
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="https://tree-sitter.github.io/tree-sitter/using-parsers/1-getting-started.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"></path></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="https://tree-sitter.github.io/tree-sitter/using-parsers/3-advanced-parsing.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"></path></svg></span>
+                            </a>
+
+                        <div style="clear: both" bis_skin_checked="1"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="https://tree-sitter.github.io/tree-sitter/using-parsers/1-getting-started.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"></path></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="https://tree-sitter.github.io/tree-sitter/using-parsers/3-advanced-parsing.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class="fa-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"></path></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id="fa-eye"></template>
+        <template id="fa-eye-slash"></template>
+        <template id="fa-copy"></template>
+        <template id="fa-play"></template>
+        <template id="fa-clock-rotate-left"></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="./Basic Parsing - Tree-sitter_files/elasticlunr-ef4e11c1.min.js.download"></script>
+        <script src="./Basic Parsing - Tree-sitter_files/mark-09e88c2c.min.js.download"></script>
+        <script src="./Basic Parsing - Tree-sitter_files/searcher-09f2665d.js.download"></script>
+
+        <script src="./Basic Parsing - Tree-sitter_files/clipboard-1626706a.min.js.download"></script>
+        <script src="./Basic Parsing - Tree-sitter_files/highlight-abc7f01d.js.download"></script>
+        <script src="./Basic Parsing - Tree-sitter_files/book-609e4cb8.js.download"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="./Basic Parsing - Tree-sitter_files/playground-f85b9c46.js.download"></script>
+
+
+
+    </div>
+    
+
+</body></html>
