@@ -14,7 +14,7 @@ Công cụ phân tích tĩnh mã nguồn ngôn ngữ C dựa trên **Cây cú ph
 | **Sinh viên thực hiện** | Trần Kim Tài |
 | **Mã số sinh viên (MSSV)** | `110123042` |
 | **Lớp** | `DA23TTA` |
-| **Email** | `kimtaitran278@gmail.com` |
+| **Email** | `110123042@st.tvu.edu.vn` |
 | **Điện thoại** | `0356314679` |
 | **Giảng viên hướng dẫn** | ThS. Nguyễn Ngọc Đan Thanh |
 | **Đơn vị** | Khoa Công nghệ Thông tin, Trường Kỹ thuật và Công nghệ, Đại học Trà Vinh |
